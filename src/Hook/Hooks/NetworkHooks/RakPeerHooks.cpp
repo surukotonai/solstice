@@ -1,7 +1,7 @@
 //
 // Created by vastrakai on 7/10/2024.
 //
-
+/*
 #include "RakPeerHooks.hpp"
 
 #include <Solstice.hpp>
@@ -104,4 +104,4 @@ void RakPeerHooks::shutdown()
     RunUpdateCycleDetour->restore();
     GetLastPingDetour->restore();
     SendImmediateDetour->restore();
-}
+}*/

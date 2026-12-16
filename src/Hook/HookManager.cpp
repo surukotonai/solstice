@@ -9,6 +9,7 @@
 #include "Hooks/ActorHooks/ActorModelHook.hpp"
 #include "Hooks/ActorHooks/AnimationHooks.hpp"
 #include "Hooks/ActorHooks/NametagRenderHook.hpp"
+#include "Hooks/ActorHooks/getCarriedItemHooks.hpp"
 #include "Hooks/ContainerHooks/ContainerScreenControllerHook.hpp"
 #include "Hooks/MiscHooks/FireBlockChangedHook.hpp"
 #include "Hooks/MiscHooks/KeyHook.hpp"
@@ -57,9 +58,10 @@ void HookManager::init(bool initLp)
 		ADD_HOOK(ConnectionRequestHook);
 		ADD_HOOK(PacketReceiveHook);
 		ADD_HOOK(PacketSendHook);
-		ADD_HOOK(RakPeerHooks);
+		//ADD_HOOK(RakPeerHooks);
 		//ADD_HOOK(NetherNetHooks); //fucking test
 		//ADD_HOOK(ActorRenderDispatcherHook); //die
+		ADD_HOOK(getCarriedItemHook);
 		ADD_HOOK(AnimationHooks);
 		ADD_HOOK(HoverTextRendererHook);
 		ADD_HOOK(LookInputHook);

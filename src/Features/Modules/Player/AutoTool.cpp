@@ -32,7 +32,6 @@ void AutoTool::onDisable()
 void AutoTool::onBaseTickEvent(BaseTickEvent& event)
 {
     auto player = event.mActor;
-    std::cout << player->isDestroying() << std::endl;
 
     if (!player->isDestroying())
     {

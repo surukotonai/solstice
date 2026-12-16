@@ -17,4 +17,6 @@ public:
     int       mLifeTime;      // this+Actor+180
     bool      mIsInItemFrame; // this+Actor+184
     bool      mIsFromFishing; // this+Actor+185
+    PAD(2);
+    uint8_t   mRenderAdjustments[12]; // std::optional<ItemRenderAdjustments>?
 };

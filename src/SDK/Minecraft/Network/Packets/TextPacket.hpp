@@ -26,7 +26,7 @@ enum class TextPacketType : unsigned char {
 };
 
 
-class TextPacket : public Packet { // 1.21.131
+class TextPacket : public Packet { 
 public:
     static const PacketID ID = PacketID::Text;
 
@@ -101,5 +101,48 @@ public:
         if (mBody.index() == 1) {
             return std::get<1>(mBody).mAuthor;
         }
+    }
+};
+/*
+i dont know about this. wait  levi l a m i na
+*/
+
+
+class TextPacket2 : public Packet { 
+public:
+    static const PacketID ID = PacketID::Text2;
+    CLASS_FIELD(std::string, mKeyID, 0x30); //guess name
+    CLASS_FIELD(std::string, mXuid, 0x50);
+    CLASS_FIELD(std::string, mMessageID, 0x70); //guess name 2
+    CLASS_FIELD(std::string, mMessage, 0x90);
+    CLASS_FIELD(std::string, mFilteredMessage, 0xB0);
+    CLASS_FIELD(std::string, mAuthor, 0xD0);
+    CLASS_FIELD(std::string, mSignature, 0xF0);
+    CLASS_FIELD(std::string, mOptStr, 0x110);  // flag? +0x130
+    // variant? maybe un us se d ddddd
+    CLASS_FIELD(std::string, mBodyStr1, 0x138); // flag +0x158
+    CLASS_FIELD(std::string, mBodyStr2, 0x160); // flag +0x180
+    CLASS_FIELD(std::string, mBodyStr3, 0x188); // flag 0x1A8
+    CLASS_FIELD(std::string, mBodyStr4, 0x1B0); // flag +0x1D0
+    CLASS_FIELD(uint64_t, mBodyIndex, 0x1D8);
+    CLASS_FIELD(uint32_t, mMode, 0x1E0);// ctor 5
+    std::string to_string() {
+        std::string r{};
+
+        r += "mKeyID: " + mKeyID + "\n";
+        r += "mXuid: " + mXuid + "\n";
+        r += "mMessageID: " + mMessageID + "\n";
+        r += "mMessage: " + mMessage + "\n";
+        r += "mFilteredMessage: " + mFilteredMessage + "\n";
+        r += "mAuthor: " + mAuthor + "\n";
+        r += "mSignature: " + mSignature + "\n";
+        r += "mOptStr: " + (((char)this + 0x130 == 1) ? mOptStr : "NULL") + "\n";
+        r += "mBodyStr1: " + (((char)this + 0x1D8 == 1 && (char)this + 0x158 == 1) ? mBodyStr1 : "NULL") + "\n";
+        r += "mBodyStr2: " + (((char)this + 0x180 == 1) ? mBodyStr2 : "NULL") + "\n";
+        r += "mBodyStr3: " + (((char)this + 0x1A8 == 1) ? mBodyStr3 : "NULL") + "\n";
+        r += "mBodyStr4: " + (((char)this + 0x1D0 == 1) ? mBodyStr4 : "NULL") + "\n";
+        r += "mBodyIndex: " + std::to_string(mBodyIndex) + "\n";
+        r += "mMode: " + std::to_string(mMode) + "\n";
+        return r;
     }
 };

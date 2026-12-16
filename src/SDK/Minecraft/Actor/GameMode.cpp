@@ -4,10 +4,10 @@
 
 #include "GameMode.hpp"
 
-float GameMode::getDestroyRate(const Block& block)
+float GameMode::getDestroyRate(const Block& block) // inlined by fuckin clang
 {
     static uintptr_t func = SigManager::GameMode_getDestroyRate;
-    return MemUtils::callFastcall<float, GameMode*, const Block&>(func, this, block);
+    return MemUtils::callFastcall<float, Actor*, const Block&>(func, mPlayer, block);
 }
 
 bool GameMode::baseUseItem(ItemStack* itemStack)

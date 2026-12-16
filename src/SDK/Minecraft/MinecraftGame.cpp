@@ -29,9 +29,9 @@ ClientInstance* MinecraftGame::getPrimaryClientInstance()
 
     auto* v = *(void***)((uint8_t*)this + 0x30);
     uint8_t out[24]{};
-    reinterpret_cast<getprimclient>(v[7])((uint8_t*)this + 0x30, out);
+    reinterpret_cast<getprimclient>(v[6])((uint8_t*)this + 0x30, out);
 
-    auto* ci = *reinterpret_cast<ClientInstance**>(out + 0x10);
+    auto* ci = *reinterpret_cast<ClientInstance**>(out+0x10);
     return ci;
     /* i think it was fucked by clang :ultra_retard:
     auto helpme = hat::member_at<std::map<unsigned char, std::shared_ptr<class ClientInstance>>, MinecraftGame>(this, OffsetProvider::MinecraftGame_mClientInstances);

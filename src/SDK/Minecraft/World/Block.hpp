@@ -16,10 +16,10 @@ public:
     BlockLegacy* toLegacy() {
         return mLegacy;
     }
-
+    /*
     uint32_t getRuntimeId() {
         return hat::member_at<uint32_t>(this, OffsetProvider::Block_mRuntimeId);
-    }
+    }*/
 };
 
 struct ActorBlockSyncMessage {

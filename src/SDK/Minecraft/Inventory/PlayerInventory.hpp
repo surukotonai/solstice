@@ -22,8 +22,8 @@ public:
 
 class PlayerInventory {
 public:
-    CLASS_FIELD(int, mSelectedSlot, 0x10);
-    CLASS_FIELD(int, mInHandSlot, 0x1C);
+    CLASS_FIELD(int32_t, mSelectedSlot, 0x10);
+    CLASS_FIELD(int32_t, mInHandSlot, 0x14);
 
     Inventory* getContainer();
 };

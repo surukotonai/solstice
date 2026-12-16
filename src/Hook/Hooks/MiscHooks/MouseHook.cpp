@@ -12,7 +12,7 @@ std::unique_ptr<Detour> MouseHook::mDetour = nullptr;
 
 void* thisMouse = nullptr;
 
-void MouseHook::onMouse(void* _this, char actionButtonId, int buttonData, short x, short y, short dx, short dy,
+void MouseHook::onMouse(void* _this, char actionButtonId, int buttonData, short x, short y, short dx, short dy, int a8,
     uint8_t forceMotionlessPointer)
 { // ihate microsoft
     
@@ -22,7 +22,7 @@ void MouseHook::onMouse(void* _this, char actionButtonId, int buttonData, short 
     if (forceMotionlessPointer == 2)
     {
         forceMotionlessPointer = true;
-        return oFunc(_this, actionButtonId, buttonData, x, y, dx, dy, forceMotionlessPointer);
+        return oFunc(_this, actionButtonId, buttonData, x, y, dx, dy, a8, forceMotionlessPointer);
     }
     
 
@@ -40,11 +40,11 @@ void MouseHook::onMouse(void* _this, char actionButtonId, int buttonData, short 
             cancel = true;
         if (!io.WantCaptureMouse && !cancel)
         {
-            return oFunc(_this, actionButtonId, buttonData, x, y, dx, dy, forceMotionlessPointer);
+            return oFunc(_this, actionButtonId, buttonData, x, y, dx, dy, a8, forceMotionlessPointer);
         }
     }
     else if (!cancel) {
-        return oFunc(_this, actionButtonId, buttonData, x, y, dx, dy, forceMotionlessPointer);
+        return oFunc(_this, actionButtonId, buttonData, x, y, dx, dy, a8, forceMotionlessPointer);
     }
 
     /*
@@ -110,7 +110,7 @@ void MouseHook::simulateMouseInput(char actionButtonId, int buttonData, short x,
 
     static auto oFunc = SigManager::MouseDevice_feed;
 
-    MemUtils::callFastcall<void>(oFunc, thisMouse, actionButtonId, buttonData, x, y, dx, dy, 2);
+    MemUtils::callFastcall<void>(oFunc, thisMouse, actionButtonId, buttonData, x, y, dx, dy, 0,2);
 }
 
 void MouseHook::init()

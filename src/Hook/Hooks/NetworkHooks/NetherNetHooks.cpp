@@ -30,5 +30,5 @@ void NetherNetHooks::runEvents(void* _this)
 
 void NetherNetHooks::init()
 {
-    mDetour = std::make_unique<Detour>("NetherNetConnector::runEvents", reinterpret_cast<void*>(SigManager::NetherNetConnector_runEvents), &runEvents);
+    //mDetour = std::make_unique<Detour>("NetherNetConnector::runEvents", reinterpret_cast<void*>(SigManager::NetherNetConnector_runEvents), &runEvents);
 }

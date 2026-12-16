@@ -67,7 +67,7 @@ void setTitle(std::string title)
     });*/
 }
 
-std::vector<unsigned char> gBpBytes = {0x1c}; // Defines the new offset for mInHandSlot
+std::vector<unsigned char> gBpBytes = {0x14}; // Defines the new offset for mInHandSlot
 DEFINE_PATCH_FUNC(patchInHandSlot, SigManager::ItemInHandRenderer_renderItem_bytepatch2+2, gBpBytes);
 
 // called using winrt::Windows::ApplicationModel::Core::CoreApplication::MainView().CoreWindow().Dispatcher().RunAsync(winrt::Windows::UI::Core::CoreDispatcherPriority::Normal, [&]()
@@ -296,7 +296,7 @@ void Solstice::shutdownThread()
             }
         }
 
-        patchInHandSlot(ClientInstance::get()->getLocalPlayer() != nullptr);
+        //patchInHandSlot(ClientInstance::get()->getLocalPlayer() != nullptr);
 
         mLastTick = NOW;
         gFeatureManager->mModuleManager->onClientTick();

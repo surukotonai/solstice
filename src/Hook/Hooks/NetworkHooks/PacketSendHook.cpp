@@ -20,13 +20,24 @@ std::unique_ptr<Detour> PacketSendHook::mDetour = nullptr;
 void* PacketSendHook::onPacketSend(void* _this, Packet *packet) {
     // Call the original function
     auto original = mDetour->getOriginal<&onPacketSend>();
-
     if (packet->getId() == PacketID::Text)
     {
         auto textPacket = reinterpret_cast<TextPacket*>(packet);
         if (gFeatureManager && gFeatureManager->mCommandManager)
         {
             std::string message = textPacket->getMessage();
+            auto event = nes::make_holder<ChatEvent>(message);
+            gFeatureManager->mDispatcher->trigger(event);
+            if (event->isCancelled()) return nullptr;
+        }
+    }
+
+    if (packet->getId() == PacketID::Text2)
+    {
+        auto textPacket = reinterpret_cast<TextPacket2*>(packet);
+        if (gFeatureManager && gFeatureManager->mCommandManager)
+        {
+            std::string message = textPacket->mMessage;
             auto event = nes::make_holder<ChatEvent>(message);
             gFeatureManager->mDispatcher->trigger(event);
             if (event->isCancelled()) return nullptr;

@@ -131,79 +131,80 @@ public:
 	DEFINE_FIELD(MinecraftUIRenderContext_drawImage, 7);
 
 
-	DEFINE_FIELD(Block_mRuntimeId, 0xC0); //what is this
-	DEFINE_FIELD(Block_mLegacy, 0x68); // 1.26.0
+	//DEFINE_FIELD(Block_mRuntimeId, 0xC0); //what is this
+	DEFINE_FIELD(Block_mLegacy, 0x68);
 	DEFINE_FIELD(BlockPalette_mLevel, 0x80);
-	DEFINE_FIELD(BlockLegacy_mBlockId, 0x17e);
+	DEFINE_FIELD(BlockLegacy_mBlockId, 0x17e); //ctor@sub_144FA22F0
 	DEFINE_FIELD(BlockLegacy_mTileName, 0x8);
-	DEFINE_FIELD(BlockLegacy_mName, 0xE8);
+	DEFINE_FIELD(BlockLegacy_mName, 0xf0);
 	DEFINE_FIELD(BlockLegacy_mMaterial, 0x28);
-	DEFINE_FIELD(BlockLegacy_BlockFlags, 0x164); //fuck bitfield
+	DEFINE_FIELD(BlockLegacy_BlockFlags, 0x174); //bitfield
 	DEFINE_FIELD(BlockLegacy_mayPlaceOn, 68);
 	DEFINE_FIELD(BlockLegacy_getCollisionShape, 4);
-	DEFINE_FIELD(BlockSource_getChunk, 41); // 1.21.131
-	DEFINE_FIELD(BlockSource_clip, 51); //fuckyou leviviividiaidiawdanlmina wrong vtable
-	DEFINE_FIELD(BlockSource_setBlock, 32); // 1.21.131
-	DEFINE_FIELD(BlockSource_mBuildHeight, (uint8_t)0x38); // 1.21.131
+	DEFINE_FIELD(BlockSource_getChunk, 42); //ctor@0x143FC1110
+	DEFINE_FIELD(BlockSource_clip, 52);
+	DEFINE_FIELD(BlockSource_setBlock, 33);
+	DEFINE_FIELD(BlockSource_mBuildHeight, (uint8_t)0x38);
 
-	DEFINE_FIELD(bgfx_d3d12_RendererContextD3D12_m_commandQueue, 0xCC9268)
-	DEFINE_FIELD(bgfx_context_m_renderCtx, 0x1EBF2D0); // scan "Renderer not initialized, but InitState is in End!" have a fun :joy:
+	DEFINE_FIELD(bgfx_d3d12_RendererContextD3D12_m_commandQueue, 0xCC9268) // "TimerQuery"
+	DEFINE_FIELD(bgfx_context_m_renderCtx, 0x1EEF250); // scan "Renderer not initialized, but InitState is in End!" have a fun :joy:
+	
+	DEFINE_FIELD(MinecraftGame_mProfanityContext, 0x1E0);
+	DEFINE_FIELD(MinecraftGame_mMouseGrabbed, 0x200);
+	DEFINE_FIELD(MinecraftGame_mXuid, 0x278);
+	DEFINE_FIELD(MinecraftSim_mGameSession, 0xE0);
+	DEFINE_FIELD(MinecraftSim_mGameSim, 0xF8);
+	DEFINE_FIELD(MinecraftSim_mRenderSim, 0x100);
 
-	DEFINE_FIELD(MinecraftGame_mMouseGrabbed, 0x1F8);
-	DEFINE_FIELD(MinecraftGame_mXuid, 0x270); // 1.26.51
-	DEFINE_FIELD(MinecraftGame_mProfanityContext, 0x1D8);
-	DEFINE_FIELD(MinecraftSim_mGameSession, 0xd0);
-	DEFINE_FIELD(MinecraftSim_mGameSim, 0xe8);
-	DEFINE_FIELD(MinecraftSim_mRenderSim, 0xf0);
-
-	DEFINE_FIELD(ContainerManagerModel_getSlot, (uint8_t)9); // 1.21.131
-	DEFINE_FIELD(ContainerManagerModel_getContainerType, (uint8_t)3); // 1.21.131
+	DEFINE_FIELD(ContainerManagerModel_getSlot, (uint8_t)9);
+	DEFINE_FIELD(ContainerManagerModel_getContainerType, (uint8_t)3);
 	DEFINE_FIELD(ClientInputHandler_mMappingFactory, 0x48);
-	DEFINE_FIELD(GameSession_mEventCallback, (uint8_t)0x50);
-	DEFINE_FIELD(UIProfanityContext_mEnabled, 0x1A); // 1.21.131 //very unknown i dont want to get uwp :joy:
-
-	DEFINE_FIELD(ClientInstance_getLocalPlayer, 30);
-	DEFINE_FIELD(ClientInstance_getBlockSource, 29);
-	DEFINE_FIELD(ClientInstance_setDisableInput, 305);
-	DEFINE_FIELD(ClientInstance_grabMouse, 306);
-	DEFINE_FIELD(ClientInstance_releaseMouse, 307);
-	DEFINE_FIELD(ClientInstance_getOptions, 172);
-	DEFINE_FIELD(ClientInstance_getScreenName, 243);
-	DEFINE_FIELD(ClientInstance_playUi, 316);
-	DEFINE_FIELD(ClientInstance_getLevelRenderer, 185);
-	DEFINE_FIELD(ClientInstance_getInputHandler, 299);
-	DEFINE_FIELD(ClientInstance_mPacketSender, 0x1F0);
-	DEFINE_FIELD(ClientInstance_mGuiData, 0x668);
-	DEFINE_FIELD(ClientInstance_mMinecraftSim, 0x1D0);
-	DEFINE_FIELD(ClientInstance_mViewMatrix, 0x438);
-
 	DEFINE_FIELD(ClientInputMappingFactory_mKeyboardRemappingLayout, 0x110);
+	DEFINE_FIELD(GameSession_mEventCallback, (uint8_t)0x50);
+	DEFINE_FIELD(UIProfanityContext_mEnabled, 0x1A);
+
+	DEFINE_FIELD(ClientInstance_getLocalPlayer, 13);
+	DEFINE_FIELD(ClientInstance_getBlockSource, 12);
+	DEFINE_FIELD(ClientInstance_getOptions, 148);
+	DEFINE_FIELD(ClientInstance_getLevelRenderer, 161);
+	DEFINE_FIELD(ClientInstance_getScreenName, 217);
+	DEFINE_FIELD(ClientInstance_getInputHandler, 273);
+	DEFINE_FIELD(ClientInstance_setDisableInput, 279);
+	DEFINE_FIELD(ClientInstance_grabMouse, 280);
+	DEFINE_FIELD(ClientInstance_releaseMouse, 281);
+	DEFINE_FIELD(ClientInstance_playUi, 290);
+	DEFINE_FIELD(ClientInstance_mMinecraftSim, 0x1E0); //ctor@0x14793EDC0
+	DEFINE_FIELD(ClientInstance_mPacketSender, 0x200);
+	DEFINE_FIELD(ClientInstance_mViewMatrix, 0x448);
+	DEFINE_FIELD(ClientInstance_mGuiData, 0x678);
+
 	DEFINE_FIELD(Level_getPlayerList, 319);
 	DEFINE_FIELD(Level_getRuntimeActorList, 325);
 	DEFINE_FIELD(Level_getPlayerMovementSettings, 304);
-	DEFINE_FIELD(Level_mHitResult, 0x1e0);
+	DEFINE_FIELD(Level_getHitResult, 335);
 	DEFINE_FIELD(Level_mLevelData, 0x80);
 	DEFINE_FIELD(LevelData_mTick, 0x328);
-	DEFINE_FIELD(LevelChunk_mSubChunks, 0x1c8);
-	DEFINE_FIELD(Actor_baseTick, 25); 
-	DEFINE_FIELD(Actor_mLevel, 0x200);	//ctor@0x146D9D790
-	DEFINE_FIELD(Actor_mEntityIdentifier, 0x260);
-	DEFINE_FIELD(Actor_mSwingProgress, 0x410);
-	DEFINE_FIELD(Actor_mSwinging, 0x434);
-	DEFINE_FIELD(Actor_mContainerManagerModel, 0x5c8);
-	DEFINE_FIELD(Actor_mSupplies, 0x5e0);
-	DEFINE_FIELD(Actor_mGameMode, 0xac8);
-	DEFINE_FIELD(Actor_mSerializedSkin, 0xad8);
-	DEFINE_FIELD(Actor_mLocalName, 0xbe8);
-	DEFINE_FIELD(Actor_mDestroying, 0xb4a);
+	DEFINE_FIELD(LevelChunk_mSubChunks, 0x228);
+	DEFINE_FIELD(Actor_baseTick, 25);
 	DEFINE_FIELD(Actor_swing, 109);
+	DEFINE_FIELD(Actor_mLevel, 0x200);	//ctor@sub_14336C8E0 -> sub_143779FB0(mob) -> sub_141BA7240(player-localplayer) //maybe
+	DEFINE_FIELD(Actor_mEntityIdentifier, 0x268); //may be h ahsed st r i n g
+	DEFINE_FIELD(Actor_mSwingProgress, 0x428);
+	DEFINE_FIELD(Actor_mSwinging, 0x44C);
+	DEFINE_FIELD(Actor_mContainerManagerModel, 0x5E0);
+	DEFINE_FIELD(Actor_mSupplies, 0x5F8);
+	DEFINE_FIELD(Actor_mGameMode, 0xAE0);
+	DEFINE_FIELD(Actor_mSerializedSkin, 0xAF0);
+	DEFINE_FIELD(Actor_mLocalName, 0xC00);
+	DEFINE_FIELD(Actor_mDestroying, 0xB62);
 	DEFINE_FIELD(GameMode_buildBlock, 6); 
 	DEFINE_FIELD(PlayerInventory_mContainer, 0xb8);
 
-	DEFINE_FIELD(LevelRendererPlayer_mFovX, 0xF50); 
-	DEFINE_FIELD(LevelRendererPlayer_mFovY, 0xF64);
-	DEFINE_FIELD(LevelRendererPlayer_mCameraPos, 0x9C4);
-	DEFINE_FIELD(LevelRenderer_mRendererPlayer, 0x480);
+	DEFINE_FIELD(LevelRendererPlayer_mFovX, 0xF58); //ctor@sub_145D1D1D0
+	DEFINE_FIELD(LevelRendererPlayer_mFovY, 0xF6C);
+	DEFINE_FIELD(LevelRendererPlayer_mCameraPos, 0x9CC);
+
+	DEFINE_FIELD(LevelRenderer_mRendererPlayer, 0x488); //ctor@0x145CD13B0
 
 	static void initialize();
 	static void deinitialize();

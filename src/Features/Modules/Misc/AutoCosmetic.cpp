@@ -72,7 +72,6 @@ void AutoCosmetic::onBaseTickEvent(BaseTickEvent& event)
             break;
         }
     }
-    return;
     if (lockerItem == -1)
     {
         if (!mFinishedApplying)

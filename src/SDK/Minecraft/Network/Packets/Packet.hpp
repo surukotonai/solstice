@@ -54,7 +54,7 @@ public:
     PAD(0x4);
 
     virtual ~Packet();
-    virtual PacketID getId() { return PacketID::Unknown; }
+    virtual PacketID getId() { return (PacketID)(-1); }
     virtual std::string_view getName(); //who did std::string
 
 

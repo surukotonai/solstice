@@ -19,5 +19,5 @@ public:
     }
     static void sendToSelf(const std::shared_ptr<Packet>& packet);
     static void queueSend(std::shared_ptr<Packet> packet, bool bypassHook = true);
-    static void sendChatMessage(const std::string& msg);
+    static void sendChatMessage(std::string msg);
 };

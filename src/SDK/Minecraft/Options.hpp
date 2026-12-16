@@ -47,14 +47,8 @@ public:
     void* vtable;
     std::array<std::unique_ptr<class Option>, 813> options;/*TODO move to array*/
 
-    CLASS_FIELD(IntOption*, mThirdPerson, 0x28);  
-   //CLASS_FIELD(void*, mViewBob, 0x120);  
-    CLASS_FIELD(FloatOption*, mGfxFieldOfView, 0x188); // its ci-> get options -> any vtable -> optionid * 8  + 8-24 = this
-    CLASS_FIELD(FloatOption*, mGfxGamma, 0x1A0);
-
-
-
-    //FloatOption* mGfxGamma()
-   // IntOption* mThirdPerson();
+    CLASS_FIELD(IntOption*, mThirdPerson, 0x38);  
+    CLASS_FIELD(FloatOption*, mGfxFieldOfView, 0x198); // its ci-> get options -> any vtable -> optionid * 8  + 8-24 = this . but 80% wrong
+    CLASS_FIELD(FloatOption*, mGfxGamma, 0x1B0);
 
 };

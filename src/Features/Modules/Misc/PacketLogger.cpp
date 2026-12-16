@@ -51,10 +51,14 @@ void PacketLogger::onPacketOutEvent(PacketOutEvent& event)
 {
     if (!mOutgoing.mValue) return;
     if (std::ranges::find(ignored, event.mPacket->getId()) != ignored.end()) return;
-
     // Log the packet
     auto a = std::string(event.mPacket->getName());
     spdlog::info("[out] Packet: {}", a);
+    if (event.mPacket->getId() == PacketID::Text2) {
+        auto packet = event.getPacket<TextPacket2>();
+        spdlog::info("Packet: PlayerAuthInput, info: {}", packet->to_string());
+    }
+
     if (event.mPacket->getId() == PacketID::Login)
     {
         auto packet = event.getPacket<Packet>();

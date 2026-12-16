@@ -115,7 +115,6 @@ ItemStack conStack = ItemStack();
 
 void TestModule::onBaseTickEvent(BaseTickEvent& event)
 {
-	return;
 	auto player = ClientInstance::get()->getLocalPlayer();
 	if (!player) return;
 	glm::vec2 fov = ClientInstance::get()->getFov();
@@ -636,14 +635,18 @@ void TestModule::onRenderEvent(RenderEvent& event)
 				{
 					displayCopyableAddress("BlockLegacy", leg);
 					ImGui::Text("BlockName: %s", leg->mName.c_str());
+					ImGui::Text("BlockTile: %s", leg->mTileName.c_str());
+					ImGui::Text("BlockID: %s", std::to_string(leg->getBlockId()).c_str());
+
+					ImGui::Text("BlockFlag Solid: %s", leg->_BlockFlags.mSolid ? "true" : "false");
 
 					auto mat = leg->mMaterial;
-					displayCopyableAddress("Material", &mat);
 					ImGui::Text("Material Type: %d", mat.mType);
 					//ImGui::Text("Material Flammable: %s", mat->mIsFlammable ? "true" : "false"); removed
 					ImGui::Text("Material Never Buildable: %s", mat.mIsNeverBuildable ? "true" : "false");
 					ImGui::Text("Material Liquid: %s", mat.mIsLiquid ? "true" : "false");
 					ImGui::Text("Material Blocking Motion: %s", mat.mIsBlockingMotion ? "true" : "false");
+					ImGui::Text("Material Solid: %s", mat.mIsSolid ? "true" : "false");
 					ImGui::Text("Material Super Hot: %s", mat.mIsSuperHot ? "true" : "false");
 				}
 			}

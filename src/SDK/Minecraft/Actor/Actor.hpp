@@ -68,7 +68,7 @@ enum class ShapeType : unsigned char {
 };
 class Actor {
 public:
-    unsigned char filler[0x3d0]; // ItemActor::ItemActor on bds line 35 ItemStack::ItemStack((ItemActor *)((char *)this + 1024));
+    unsigned char filler[0x3E8]; // at 48 8D 8F ? ? ? ? 48 89 4D ? E8 ? ? ? ? 90 48 8B 55
 
     CLASS_FIELD(uintptr_t**, vtable, 0x0);
     CLASS_FIELD(EntityContext, mContext, 0x8);
@@ -234,4 +234,4 @@ public:
     bool canSee(Actor* actor);
 };
 
-static_assert(sizeof(Actor) == 0x3d0, "Actor size is invalid");
+static_assert(sizeof(Actor) == 0x3E8, "Actor size is invalid");

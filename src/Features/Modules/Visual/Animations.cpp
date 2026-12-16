@@ -104,14 +104,7 @@ void Animations::onBoneRenderEvent(BoneRenderEvent& event)
         }
     }
     if (!bone) return;
-    /*
-    for (auto& [a,b] : bones) {
-        spdlog::info(b.size());
-        for (auto& c : b) {
-            spdlog::info(c.mBoneStr);
-        }
-    }*/
-   // auto bone = &firstit->second[19];
+
     auto partModel = bone->getActorPartModel();
 
     if (bone->mBoneStr == "rightarm")

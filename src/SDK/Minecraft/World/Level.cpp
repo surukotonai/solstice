@@ -22,7 +22,7 @@ HitResult* Level::getHitResult()
     auto unti = hat::member_at<std::shared_ptr<HitResult>>(this, OffsetProvider::Level_mHitResult);
     return &*unti;*/
     
-    static auto vIndex = 335;
+    static auto vIndex = OffsetProvider::Level_getHitResult;
     return MemUtils::callVirtualFunc<HitResult*>(vIndex, this);
 }
 

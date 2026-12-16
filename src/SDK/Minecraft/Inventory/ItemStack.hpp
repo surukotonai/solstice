@@ -78,7 +78,10 @@ enum class Enchant : int {
     SOUL_SPEED = 36,
     SWIFT_SNEAK = 37
 };
-
+struct idontknowaboutthis {
+    std::string name;
+    std::optional<std::string> thinking;
+};
 class ItemStack : public ItemStackBase
 {
 public:
@@ -90,24 +93,9 @@ public:
 
     std::string getCustomName() {
         static auto func = SigManager::ItemStack_getCustomName;
-        std::string str;
-        MemUtils::callFastcall<std::string*, ItemStack*, std::string*>(func, this, &str);
-        std::string out(str.c_str(), str.size());
-        void* r = (void*)&str;
-        size_t cap = hat::member_at<size_t>(r, 0x10);
-        size_t size = hat::member_at<size_t>(r, 0x16);
-        if (cap > 15 && r) {
-            if (mr::ensure()) {
-                mr::freep(r);
-            }
-            else {
-                HeapFree(GetProcessHeap(), 0, r);
-            }
-            r = nullptr;
-        }
-        hat::member_at<size_t>(r, 0x10) = 0;
-        hat::member_at<size_t>(r, 0x16) = 15;
-        return out;
+        idontknowaboutthis str;
+        MemUtils::callFastcall<void, ItemStack*, idontknowaboutthis*>(func, this, &str);
+        return str.name;
     }
 
     std::map<int, int> gatherEnchants()
